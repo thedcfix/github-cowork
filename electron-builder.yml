@@ -1,0 +1,31 @@
+appId: com.copilotdesktop.app
+productName: Copilot Desktop
+copyright: Copyright © 2026 Copilot Desktop
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  - node_modules/**/*
+  - package.json
+asarUnpack:
+  - out/main/docgen-mcp.js
+  - node_modules/sql.js/dist/sql-wasm.wasm
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  artifactName: "${productName}-Setup-${version}-${arch}.${ext}"
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Copilot Desktop
+portable:
+  artifactName: "${productName}-Portable-${version}-${arch}.${ext}"
